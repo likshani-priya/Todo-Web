@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link rel="stylesheet" href="todo.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <h1 class="fst-italic text-center p-2">Todo-Flow</h1>
+    <div id="outer" class="d-flex">
+        <div id="part1" class="p-4 ms-5 mt-4 w-25" style="height: fit-content;">
+
+            <form class="d-grid gap-2">
+                <h3 class="text-center">Task Bar</h3>
+                <input type="text" class="form-control" id="title" placeholder="Title of the Task" required>
+                <textarea id="area" class="form-control" placeholder="Description.." required></textarea>
+                <button type="submit" class="btn btn-primary" onclick="Create()">Add Task</button>
+            </form>
+        </div>
+        <div id="part2" class="ms-5 mt-4">
+            <table class="table table-bordered text-center table-striped" id="t1">
+                <tr>
+                    <th>Title</th>
+                    <th>Task Description</th>
+                    <th>Tick if Pending</th>
+                    <th>Completed</th>
+                    <th>Edit</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Delete</th>
+                </tr>
+
+            </table>
+            <table class="table table-bordered text-center table-striped" id="t2">
+                <tr>
+                    <th> Completed Title</th>
+                    <th>Completed Task</th>
+                    
+                </tr>
+
+            </table>
+            
+        </div>
+    </div>
+    <script>
+        function Create() {
+            event.preventDefault();
+            var title = document.getElementById("title").value;
+            var area = document.getElementById("area").value;
+            var today=new Date();
+            var date=today.toLocaleDateString();
+            var time=today.toLocaleTimeString();
+            var priya = document.createElement("tr");
+            var table = document.getElementById("t1");
+            var row = priya;
+            row.insertCell(0).innerText = title;
+            row.insertCell(1).innerText = area;
+            row.insertCell(2).innerHTML=`<input style="height:30px;width:30px;" type=\"checkbox\">`;
+            row.insertCell(3).innerHTML=`<button onclick=\"Complete(event)\" class=\"btn btn-primary\" id=\"Mm\">Complete</button>`;
+            row.insertCell(4).innerHTML=`<button onclick=\"Edit(event)\" class=\"btn btn-warning\" id=\"Hm\">Edit</button>`;
+            row.insertCell(5).innerText=date;
+            row.insertCell(6).innerText=time;
+            row.insertCell(7).innerHTML = `<button onclick=\"Boom(event)\" class="btn" id=\"kara\">Delete</button>`;
+            table.appendChild(priya);
+            document.getElementById("title").value = "";
+            document.getElementById("area").value = "";
+        }
+        function Boom(event) {
+            event.target.parentElement.parentElement.remove();
+        }
+        function Complete(event){
+            var hema=event.target.parentElement.parentElement;
+            var lik1=hema.cells[0].innerText;
+            var lik2=hema.cells[1].innerText;
+           
+            var table2=document.getElementById("t2");
+            var lekha=document.createElement("tr");
+            var dheema=lekha;
+            dheema.insertCell(0).innerText=lik1;
+            dheema.insertCell(1).innerText=lik2;
+            table2.appendChild(lekha);
+            hema.remove();
+
+        }
+
+        function Edit(event){
+            var hp=event.target.parentElement.parentElement;
+            var lik3=hp.cells[0].innerText;
+            var lik4=hp.cells[1].innerText;
+            document.getElementById("title").value=lik3;
+            document.getElementById("area").value=lik4;
+            hp.remove();
+        }
+    </script>
+</body>
+
+</html>
